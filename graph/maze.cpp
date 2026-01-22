@@ -1,11 +1,12 @@
 // maze.cpp
 // Implementation of the Maze class which generates and displays a maze using a depth-first search algorithm
 
-#include "Maze.h"
+#include "maze.h"
 #include <iostream>
 #include <vector>
 #include <random>
 #include <algorithm>
+#include <utility>
 
 // Constructor: Initialize a maze with specified width and height
 Maze::Maze(int w, int h) : width(w), height(h) {
@@ -18,7 +19,7 @@ void Maze::generate(int w, int h) {
     width = w;
     height = h;
     // Initialize the grid with default cells (all walls intact)
-    grid = std::vector<std::vector<Cell>>(height, std::vector<Cell>(width));
+    grid = std::vector<std::vector<Cell> >(height, std::vector<Cell>(width));
 
     // Start the maze generation algorithm from the top-left corner
     generateMazeDFS(0, 0);
@@ -31,12 +32,11 @@ void Maze::generateMazeDFS(int x, int y) {
     grid[y][x].visited = true;
 
     // Define the four possible directions to move (up, down, left, right)
-    std::vector<std::pair<int, int>> directions = {
-        {0, -1},  // up
-        {0, 1},   // down
-        {-1, 0},  // left
-        {1, 0}    // right
-    };
+    std::vector<std::pair<int, int> > directions;
+    directions.push_back(std::make_pair(0, -1));  // up
+    directions.push_back(std::make_pair(0, 1));   // down
+    directions.push_back(std::make_pair(-1, 0));  // left
+    directions.push_back(std::make_pair(1, 0));   // right
 
     // Shuffle directions to ensure random maze generation
     std::random_device rd;
@@ -63,9 +63,9 @@ void Maze::generateMazeDFS(int x, int y) {
 }
 
 // Print the maze to the console, optionally highlighting a solution path
-void Maze::print(const std::vector<std::pair<int, int>>& path) {
+void Maze::print(const std::vector<std::pair<int, int> >& path) {
     // Create a grid of markers to show the path through the maze
-    std::vector<std::vector<char>> markers(height, std::vector<char>(width, ' '));
+    std::vector<std::vector<char> > markers(height, std::vector<char>(width, ' '));
     for (const auto& [x, y] : path) {
         if (x == 0 && y == 0)
             markers[y][x] = 'S';  // Mark start position
